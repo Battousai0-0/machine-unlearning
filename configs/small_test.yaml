@@ -1,0 +1,14 @@
+# Quick check on CPU or Colab before opening a pull request (1 epoch, 1,000 images).
+model: resnet18
+task: class
+method: finetune
+seed: 0
+
+epochs: 1
+batch_size: 64
+subset: 1000
+
+checkpoint_dir: checkpoints/small_test
+results_dir: results/small_test
+device: auto
+num_workers: 0
