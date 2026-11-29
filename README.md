@@ -30,7 +30,9 @@ Make a trained model forget specific data without retraining it from scratch, an
 
 - Everyone works on their own branch (`name/topic`, e.g. `rafiq/readme`).
 - No direct pushes to `main`. All changes go in through a pull request.
-- A pull request can be merged only after CI passes.
+- A pull request can be merged only after CI passes and the owner approves.
+
+Step-by-step guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Status
 
