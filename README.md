@@ -8,7 +8,7 @@ Make a trained model forget specific data without retraining it from scratch, an
 
 ## Plan
 
-- **Model and data:** ResNet-18 on CIFAR-10, using PyTorch on Google Colab
+- **Model and data:** ResNet-18 on CIFAR-10, using PyTorch (full runs on a local RTX 4070 GPU, small tests on CPU or Colab)
 - **Unlearning methods:** fine-tuning, gradient ascent, random labels, SCRUB, SISA
 - **Baseline:** retraining from scratch without the forgotten data
 - **Tasks:**
@@ -34,6 +34,34 @@ Make a trained model forget specific data without retraining it from scratch, an
 
 Step-by-step guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 
+## Project layout
+
+```
+configs/            run settings (default.yaml = full run, small_test.yaml = quick check)
+unlearn/
+  config.py         RunConfig: model, task, method, seed and training settings
+  runner.py         runs one experiment from start to end
+  data.py           CIFAR-10 and forget / retain / test splits
+  models/           ResNet-18 and ViT-small
+  train.py          shared training loop and checkpoints
+  methods/          one file per unlearning method
+  metrics.py        accuracy
+  mia.py            membership inference attack
+  utils.py          seed, device, timer, JSON helpers
+results/runs/       one JSON file per finished run
+tests/              pytest tests (run by CI)
+```
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python -m unlearn.runner --config configs/small_test.yaml               # quick check
+python -m unlearn.runner --set method=scrub task=random seed=1          # one full run
+python -m unlearn.runner --set method=scrub --dry-run                   # only print the config
+pytest -q                                                               # run the tests
+```
+
 ## Status
 
-Work in progress. Code structure will be added after the design is finalized.
+The project skeleton is ready. Parts that are not written yet raise `NotImplementedError` with their name.

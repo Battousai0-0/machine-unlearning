@@ -1,0 +1,24 @@
+# Full run on the GPU PC. Change model / task / method / seed with --set.
+model: resnet18
+task: class        # class | random
+method: finetune   # retrain | finetune | grad_ascent | random_labels | scrub | sisa
+seed: 0
+
+forget_class: 3    # cat
+forget_fraction: 0.01
+
+epochs: 40
+batch_size: 128
+lr: 0.1
+momentum: 0.9
+weight_decay: 0.0005
+
+method_args: {}
+
+subset: null
+
+data_dir: data
+checkpoint_dir: checkpoints
+results_dir: results/runs
+device: auto
+num_workers: 4

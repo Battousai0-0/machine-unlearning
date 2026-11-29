@@ -1,3 +1,6 @@
 __pycache__/
 data/
 *.pt
+checkpoints/
+results/small_test/
+.pytest_cache/
