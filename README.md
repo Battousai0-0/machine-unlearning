@@ -35,9 +35,9 @@ All files are in [`docs/`](docs/). Open one and use the download button to get t
 
 | Member | Role |
 |---|---|
-| Md. Rafiqul Islam (lead) | Setup, training, SISA, all GPU runs, report |
-| Musaddikul Islam Saad | Data, fine-tuning, random labels, MIA, plots |
-| MD. Mohiminul Islam | Models, gradient ascent, SCRUB, metrics, demo |
+| Md. Rafiqul Islam (lead) | Setup, training, GPU runs, ViT, report |
+| Musaddikul Islam Saad | MIA, fine-tuning, random labels, sweep script, plots |
+| MD. Mohiminul Islam | Metrics, gradient ascent, SCRUB, SISA, demo |
 
 ## How we work
 
