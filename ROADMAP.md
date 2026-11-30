@@ -41,27 +41,29 @@ Who does what, in which order, and by when. Final submission: **15 December 2026
 | Type **Feature** | New code |
 | Type **Task** | Work that is not new code: training, running experiments, documents, the report |
 
+Issue titles start with the step number, e.g. `8: Write accuracy metric`, so the order of work is clear. The step number is not the GitHub issue number.
+
 Each issue has a **Dependencies** section ("Depends on" and "Blocks"). Hard dependencies are also set as **Blocked by** links on GitHub.
 
 ## Dependencies
 
-| Issue | Owner | Depends on | Blocks |
-|---|---|---|---|
-| [#20](https://github.com/rafiqulexe/machine-unlearning/issues/20) Training loop | Rafiqul | nothing | #7, #21, #22, #24 |
-| [#6](https://github.com/rafiqulexe/machine-unlearning/issues/6) MIA | Saad | nothing | #23 |
-| [#9](https://github.com/rafiqulexe/machine-unlearning/issues/9) Accuracy metric | Mohiminul | nothing | #23, #28 |
-| [#7](https://github.com/rafiqulexe/machine-unlearning/issues/7) Fine-tuning | Saad | #20 | #23 |
-| [#8](https://github.com/rafiqulexe/machine-unlearning/issues/8) Random labels | Saad | nothing | #23 |
-| [#10](https://github.com/rafiqulexe/machine-unlearning/issues/10) Gradient ascent | Mohiminul | nothing | #23 |
-| [#11](https://github.com/rafiqulexe/machine-unlearning/issues/11) SCRUB | Mohiminul | nothing | #23 |
-| [#21](https://github.com/rafiqulexe/machine-unlearning/issues/21) SISA | Mohiminul | #20 | #23 |
-| [#26](https://github.com/rafiqulexe/machine-unlearning/issues/26) Sweep script | Saad | nothing (a full run needs #6, #9) | #23 |
-| [#27](https://github.com/rafiqulexe/machine-unlearning/issues/27) Tables and plots | Saad | nothing (final tables need #23) | #25 |
-| [#22](https://github.com/rafiqulexe/machine-unlearning/issues/22) Train base models on GPU | Rafiqul | #20 | #23, #28 |
-| [#23](https://github.com/rafiqulexe/machine-unlearning/issues/23) Run all 36 experiments | Rafiqul | #6–#11, #21, #22, #26 | #25, #27 |
-| [#24](https://github.com/rafiqulexe/machine-unlearning/issues/24) ViT settings (optional) | Rafiqul | #20 | nothing |
-| [#28](https://github.com/rafiqulexe/machine-unlearning/issues/28) Demo notebook | Mohiminul | #22, #9 | nothing |
-| [#25](https://github.com/rafiqulexe/machine-unlearning/issues/25) Final report | Rafiqul | #23, #27 | nothing |
+| Step | Issue | Work | Owner | Depends on | Blocks |
+|---|---|---|---|---|---|
+| 7 | [#20](https://github.com/rafiqulexe/machine-unlearning/issues/20) | Training loop | Rafiqul | nothing | #7, #21, #22, #24 |
+| 8 | [#9](https://github.com/rafiqulexe/machine-unlearning/issues/9) | Accuracy metric | Mohiminul | nothing | #23, #28 |
+| 9 | [#6](https://github.com/rafiqulexe/machine-unlearning/issues/6) | MIA | Saad | nothing | #23 |
+| 10 | [#7](https://github.com/rafiqulexe/machine-unlearning/issues/7) | Fine-tuning | Saad | #20 | #23 |
+| 11 | [#8](https://github.com/rafiqulexe/machine-unlearning/issues/8) | Random labels | Saad | nothing | #23 |
+| 12 | [#10](https://github.com/rafiqulexe/machine-unlearning/issues/10) | Gradient ascent | Mohiminul | nothing | #23 |
+| 13 | [#11](https://github.com/rafiqulexe/machine-unlearning/issues/11) | SCRUB | Mohiminul | nothing | #23 |
+| 14 | [#21](https://github.com/rafiqulexe/machine-unlearning/issues/21) | SISA | Mohiminul | #20 | #23 |
+| 15 | [#26](https://github.com/rafiqulexe/machine-unlearning/issues/26) | Sweep script | Saad | nothing (a full run needs #6, #9) | #23 |
+| 16 | [#22](https://github.com/rafiqulexe/machine-unlearning/issues/22) | Train base models on GPU | Rafiqul | #20 | #23, #28 |
+| 17 | [#23](https://github.com/rafiqulexe/machine-unlearning/issues/23) | Run all 36 experiments | Rafiqul | #6–#11, #21, #22, #26 | #25, #27 |
+| 18 | [#27](https://github.com/rafiqulexe/machine-unlearning/issues/27) | Tables and plots | Saad | nothing (final tables need #23) | #25 |
+| 19 | [#24](https://github.com/rafiqulexe/machine-unlearning/issues/24) | ViT settings (optional) | Rafiqul | #20 | nothing |
+| 20 | [#28](https://github.com/rafiqulexe/machine-unlearning/issues/28) | Demo notebook | Mohiminul | #22, #9 | nothing |
+| 21 | [#25](https://github.com/rafiqulexe/machine-unlearning/issues/25) | Final report | Rafiqul | #23, #27 | nothing |
 
 The methods (#7, #8, #10, #11, #21) can be written and tested on small, untrained models. Checking that they really forget needs the trained models from #22.
 
