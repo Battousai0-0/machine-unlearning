@@ -17,14 +17,27 @@ Make a trained model forget specific data without retraining it from scratch, an
 - **Metrics:** forget accuracy, retain accuracy, test accuracy, membership inference attack (MIA), run time
 - **Optional:** repeat on a small Vision Transformer (ViT)
 
+![System architecture](docs/diagrams/architecture.png)
+
+## Documents
+
+All files are in [`docs/`](docs/). Open one and use the download button to get the raw file.
+
+| Document | Files |
+|---|---|
+| Project proposal | [PDF](docs/proposal/project-proposal.pdf) · [Word](docs/proposal/project-proposal.docx) |
+| Project idea slides | [PowerPoint](docs/proposal/project-idea-slides.pptx) |
+| Project update: architecture, methodology and work plan | [Word](docs/update/project-update.docx) |
+| System architecture diagram | [PNG](docs/diagrams/architecture.png) · [PDF](docs/diagrams/architecture.pdf) |
+| Methodology diagram | [PNG](docs/diagrams/methodology.png) · [PDF](docs/diagrams/methodology.pdf) |
+
 ## Team
 
 | Member | Role |
 |---|---|
-| Rafiqul Islam (lead) | Coordination and report |
-| TBD | Data and baseline training |
-| TBD | Unlearning methods |
-| TBD | Evaluation, MIA, plots and demo |
+| Md. Rafiqul Islam (lead) | Setup, training, SISA, all GPU runs, report |
+| Musaddikul Islam Saad | Data, fine-tuning, random labels, MIA, plots |
+| MD. Mohiminul Islam | Models, gradient ascent, SCRUB, metrics, demo |
 
 ## How we work
 
@@ -37,6 +50,7 @@ Step-by-step guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 ## Project layout
 
 ```
+docs/               proposal, project update and diagrams
 configs/            run settings (default.yaml = full run, small_test.yaml = quick check)
 unlearn/
   config.py         RunConfig: model, task, method, seed and training settings
