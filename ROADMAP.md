@@ -30,7 +30,7 @@ Who does what, in which order, and by when. Final submission: **15 December 2026
 - After a merge, everyone updates their copy: `git switch main && git pull`.
 - Model checkpoints (`*.pt`) and the dataset never go in Git. Checkpoints are shared through Google Drive.
 - Run results (one small JSON file per run in `results/runs/`) do go in Git.
-- Before opening a PR, run `pytest -q` and `ruff check .` locally.
+- Before opening a PR, run `ruff format .`, `ruff check .` and `pytest -q`. The full list of checks is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Issue labels and types
 
