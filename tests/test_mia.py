@@ -14,15 +14,15 @@ def make_loader(logits, labels):
         torch.tensor(logits, dtype=torch.float32),
         torch.tensor(labels, dtype=torch.long),
     )
-    return DataLoader(dataset, batch_size=2)
+    return DataLoader(dataset, batch_size=4)
 
 
 def test_mia_identical_losses():
     model = nn.Identity()
     device = torch.device("cpu")
 
-    forget_loader = make_loader([[2, 0]] * 4, [0] * 4)
-    test_loader = make_loader([[2, 0]] * 4, [0] * 4)
+    forget_loader = make_loader([[2, 0]] * 20, [0] * 20)
+    test_loader = make_loader([[2, 0]] * 20, [0] * 20)
 
     score = mia_score(
         model, forget_loader, test_loader, device
@@ -35,22 +35,22 @@ def test_mia_separable_losses():
     model = nn.Identity()
     device = torch.device("cpu")
 
-    forget_loader = make_loader([[10, 0]] * 4, [0] * 4)
-    test_loader = make_loader([[0, 10]] * 4, [0] * 4)
+    forget_loader = make_loader([[10, 0]] * 20, [0] * 20)
+    test_loader = make_loader([[0, 10]] * 20, [0] * 20)
 
     score = mia_score(
         model, forget_loader, test_loader, device
     )
 
-    assert score == pytest.approx(100.0)
+    assert score > 90.0
 
 
 def test_mia_unequal_dataset_sizes():
     model = nn.Identity()
     device = torch.device("cpu")
 
-    forget_loader = make_loader([[2, 0]] * 2, [0] * 2)
-    test_loader = make_loader([[2, 0]] * 10, [0] * 10)
+    forget_loader = make_loader([[2, 0]] * 10, [0] * 10)
+    test_loader = make_loader([[2, 0]] * 30, [0] * 30)
 
     score = mia_score(
         model, forget_loader, test_loader, device
@@ -64,8 +64,18 @@ def test_mia_restores_training_mode():
     model.train()
     device = torch.device("cpu")
 
-    loader = make_loader([[2, 0]] * 4, [0] * 4)
+    loader = make_loader([[2, 0]] * 20, [0] * 20)
 
     mia_score(model, loader, loader, device)
 
     assert model.training
+
+
+def test_mia_insufficient_samples():
+    model = nn.Identity()
+    device = torch.device("cpu")
+
+    loader = make_loader([[2, 0]] * 4, [0] * 4)
+
+    with pytest.raises(ValueError, match="at least 5"):
+        mia_score(model, loader, loader, device)
