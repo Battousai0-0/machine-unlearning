@@ -1,4 +1,3 @@
-
 """Membership inference attack using loss-based logistic regression."""
 
 from __future__ import annotations
@@ -49,27 +48,21 @@ def mia_score(
         n_samples = min(len(forget_losses), len(test_losses))
 
         if n_samples < 5:
-            raise ValueError(
-                "MIA requires at least 5 samples per set"
-            )
+            raise ValueError("MIA requires at least 5 samples per set")
 
         generator = torch.Generator().manual_seed(0)
 
         if len(forget_losses) > n_samples:
-            indices = torch.randperm(
-                len(forget_losses), generator=generator
-            )[:n_samples]
+            indices = torch.randperm(len(forget_losses), generator=generator)[
+                :n_samples
+            ]
             forget_losses = forget_losses[indices]
 
         if len(test_losses) > n_samples:
-            indices = torch.randperm(
-                len(test_losses), generator=generator
-            )[:n_samples]
+            indices = torch.randperm(len(test_losses), generator=generator)[:n_samples]
             test_losses = test_losses[indices]
 
-        features = torch.cat(
-            [forget_losses, test_losses]
-        ).reshape(-1, 1).numpy()
+        features = torch.cat([forget_losses, test_losses]).reshape(-1, 1).numpy()
 
         labels = torch.cat(
             [

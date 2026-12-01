@@ -1,4 +1,3 @@
-
 """Unit tests for membership inference attack."""
 
 import pytest
@@ -24,9 +23,7 @@ def test_mia_identical_losses():
     forget_loader = make_loader([[2, 0]] * 20, [0] * 20)
     test_loader = make_loader([[2, 0]] * 20, [0] * 20)
 
-    score = mia_score(
-        model, forget_loader, test_loader, device
-    )
+    score = mia_score(model, forget_loader, test_loader, device)
 
     assert score == pytest.approx(50.0)
 
@@ -38,9 +35,7 @@ def test_mia_separable_losses():
     forget_loader = make_loader([[10, 0]] * 20, [0] * 20)
     test_loader = make_loader([[0, 10]] * 20, [0] * 20)
 
-    score = mia_score(
-        model, forget_loader, test_loader, device
-    )
+    score = mia_score(model, forget_loader, test_loader, device)
 
     assert score > 90.0
 
@@ -52,9 +47,7 @@ def test_mia_unequal_dataset_sizes():
     forget_loader = make_loader([[2, 0]] * 10, [0] * 10)
     test_loader = make_loader([[2, 0]] * 30, [0] * 30)
 
-    score = mia_score(
-        model, forget_loader, test_loader, device
-    )
+    score = mia_score(model, forget_loader, test_loader, device)
 
     assert score == pytest.approx(50.0)
 
