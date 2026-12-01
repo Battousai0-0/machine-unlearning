@@ -28,9 +28,15 @@ def train_model(
     """Train with SGD and a cosine learning rate. Methods can reuse this for fine-tuning."""
     model.to(device).train()
     optimizer = torch.optim.SGD(
-        model.parameters(), lr=lr, momentum=momentum, weight_decay=weight_decay, nesterov=True
+        model.parameters(),
+        lr=lr,
+        momentum=momentum,
+        weight_decay=weight_decay,
+        nesterov=True,
     )
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max(epochs, 1))
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+        optimizer, T_max=max(epochs, 1)
+    )
     use_amp = device.type == "cuda"
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
     loss_fn = nn.CrossEntropyLoss()
@@ -51,8 +57,10 @@ def train_model(
             total += y.size(0)
         scheduler.step()
         if log:
-            print(f"  epoch {epoch}/{epochs}  loss {loss_sum / max(total, 1):.4f}  "
-                  f"acc {100 * correct / max(total, 1):.2f}%")
+            print(
+                f"  epoch {epoch}/{epochs}  loss {loss_sum / max(total, 1):.4f}  "
+                f"acc {100 * correct / max(total, 1):.2f}%"
+            )
     return model
 
 
@@ -61,7 +69,11 @@ def checkpoint_path(kind: str, cfg: RunConfig) -> Path:
     if kind == "original":
         name = f"{cfg.model}_seed{cfg.seed}_original.pt"
     else:
-        forgot = f"class{cfg.forget_class}" if cfg.task == "class" else f"random{cfg.forget_fraction:g}"
+        forgot = (
+            f"class{cfg.forget_class}"
+            if cfg.task == "class"
+            else f"random{cfg.forget_fraction:g}"
+        )
         name = f"{cfg.model}_{forgot}_seed{cfg.seed}_retrained.pt"
     return Path(cfg.checkpoint_dir) / name
 
@@ -90,11 +102,24 @@ def load_or_train(
     set_seed(cfg.seed)
     with Timer() as t:
         train_model(
-            model, loaders[KINDS[kind]], device, cfg.epochs, cfg.lr, cfg.momentum, cfg.weight_decay
+            model,
+            loaders[KINDS[kind]],
+            device,
+            cfg.epochs,
+            cfg.lr,
+            cfg.momentum,
+            cfg.weight_decay,
         )
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
-    torch.save({"state_dict": model.state_dict(), "train_seconds": t.seconds, "config": cfg.to_dict()}, tmp)
+    torch.save(
+        {
+            "state_dict": model.state_dict(),
+            "train_seconds": t.seconds,
+            "config": cfg.to_dict(),
+        },
+        tmp,
+    )
     tmp.replace(path)
     print(f"[{kind}] saved {path} ({t.seconds:.0f}s)")
     return model, t.seconds

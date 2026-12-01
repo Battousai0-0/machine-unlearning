@@ -8,7 +8,10 @@ from torch.utils.data import DataLoader
 
 
 def mia_score(
-    model: nn.Module, forget_loader: DataLoader, test_loader: DataLoader, device: torch.device
+    model: nn.Module,
+    forget_loader: DataLoader,
+    test_loader: DataLoader,
+    device: torch.device,
 ) -> float:
     """Attack accuracy (0-100) at telling forget images from unseen test images.
 

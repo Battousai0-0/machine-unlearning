@@ -16,13 +16,17 @@ def test_small_test_config_loads():
 
 
 def test_overrides_change_values_and_types():
-    cfg = load_config("configs/default.yaml", ["method=scrub", "seed=2", "method_args={epochs: 3}"])
+    cfg = load_config(
+        "configs/default.yaml", ["method=scrub", "seed=2", "method_args={epochs: 3}"]
+    )
     assert cfg.method == "scrub"
     assert cfg.seed == 2
     assert cfg.method_args == {"epochs": 3}
 
 
-@pytest.mark.parametrize("bad", [["method=magic"], ["task=half"], ["colour=red"], ["seed"]])
+@pytest.mark.parametrize(
+    "bad", [["method=magic"], ["task=half"], ["colour=red"], ["seed"]]
+)
 def test_bad_values_are_rejected(bad):
     with pytest.raises(ValueError):
         load_config("configs/default.yaml", bad)
