@@ -47,12 +47,20 @@ class RunConfig:
     num_workers: int = 2
 
     def __post_init__(self) -> None:
-        check(self.model in MODELS, f"model must be one of {MODELS}, got {self.model!r}")
+        check(
+            self.model in MODELS, f"model must be one of {MODELS}, got {self.model!r}"
+        )
         check(self.task in TASKS, f"task must be one of {TASKS}, got {self.task!r}")
-        check(self.method in METHODS, f"method must be one of {METHODS}, got {self.method!r}")
+        check(
+            self.method in METHODS,
+            f"method must be one of {METHODS}, got {self.method!r}",
+        )
         check(0 <= self.forget_class <= 9, "forget_class must be between 0 and 9")
         check(0 < self.forget_fraction < 1, "forget_fraction must be between 0 and 1")
-        check(self.subset is None or self.subset > 0, "subset must be a positive number or null")
+        check(
+            self.subset is None or self.subset > 0,
+            "subset must be a positive number or null",
+        )
 
     @property
     def run_id(self) -> str:
@@ -68,7 +76,9 @@ def check(ok: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def load_config(path: str | Path | None = None, overrides: list[str] | None = None) -> RunConfig:
+def load_config(
+    path: str | Path | None = None, overrides: list[str] | None = None
+) -> RunConfig:
     """Read a YAML file, then apply "key=value" overrides from the command line."""
     values: dict[str, Any] = {}
     if path is not None:

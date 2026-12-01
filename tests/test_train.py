@@ -33,7 +33,9 @@ def setup(tmp_path, monkeypatch):
 def accuracy(model, loader):
     model.eval()
     with torch.no_grad():
-        return sum((model(x).argmax(1) == y).sum().item() for x, y in loader) / len(loader.dataset)
+        return sum((model(x).argmax(1) == y).sum().item() for x, y in loader) / len(
+            loader.dataset
+        )
 
 
 def test_train_model_learns_easy_data():
@@ -54,14 +56,18 @@ def test_first_call_trains_and_saves_second_call_loads(setup, monkeypatch):
     monkeypatch.setattr(train, "train_model", should_not_train)
     loaded, loaded_seconds = train.load_or_train("original", cfg, loaders, CPU)
     assert loaded_seconds == seconds
-    for a, b in zip(model.state_dict().values(), loaded.state_dict().values(), strict=True):
+    for a, b in zip(
+        model.state_dict().values(), loaded.state_dict().values(), strict=True
+    ):
         assert torch.equal(a, b)
 
 
 def test_each_kind_uses_its_own_loader(setup, monkeypatch):
     cfg, loaders = setup
     used = []
-    monkeypatch.setattr(train, "train_model", lambda model, loader, *a, **k: used.append(loader))
+    monkeypatch.setattr(
+        train, "train_model", lambda model, loader, *a, **k: used.append(loader)
+    )
     train.load_or_train("original", cfg, loaders, CPU)
     train.load_or_train("retrained", cfg, loaders, CPU)
     assert used == [loaders["train"], loaders["retain"]]
@@ -70,9 +76,15 @@ def test_each_kind_uses_its_own_loader(setup, monkeypatch):
 def test_checkpoint_names():
     cfg = RunConfig(seed=2, checkpoint_dir="ck")
     assert train.checkpoint_path("original", cfg).name == "resnet18_seed2_original.pt"
-    assert train.checkpoint_path("retrained", cfg).name == "resnet18_class3_seed2_retrained.pt"
+    assert (
+        train.checkpoint_path("retrained", cfg).name
+        == "resnet18_class3_seed2_retrained.pt"
+    )
     cfg = RunConfig(task="random", seed=2)
-    assert train.checkpoint_path("retrained", cfg).name == "resnet18_random0.01_seed2_retrained.pt"
+    assert (
+        train.checkpoint_path("retrained", cfg).name
+        == "resnet18_random0.01_seed2_retrained.pt"
+    )
 
 
 def test_unknown_kind_is_rejected(setup):

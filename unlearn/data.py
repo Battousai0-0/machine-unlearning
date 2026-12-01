@@ -14,17 +14,25 @@ from unlearn.config import RunConfig
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
 
-TRAIN_TRANSFORM = transforms.Compose([
-    transforms.RandomCrop(32, padding=4),
-    transforms.RandomHorizontalFlip(),
-    transforms.ToTensor(),
-    transforms.Normalize(MEAN, STD),
-])
-EVAL_TRANSFORM = transforms.Compose([transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
+TRAIN_TRANSFORM = transforms.Compose(
+    [
+        transforms.RandomCrop(32, padding=4),
+        transforms.RandomHorizontalFlip(),
+        transforms.ToTensor(),
+        transforms.Normalize(MEAN, STD),
+    ]
+)
+EVAL_TRANSFORM = transforms.Compose(
+    [transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
+)
 
 
 def split_indices(
-    labels: Sequence[int], task: str, seed: int, forget_class: int, forget_fraction: float
+    labels: Sequence[int],
+    task: str,
+    seed: int,
+    forget_class: int,
+    forget_fraction: float,
 ) -> tuple[list[int], list[int]]:
     """Split training image indices into (forget, retain).
 
@@ -68,7 +76,9 @@ def get_loaders(cfg: RunConfig) -> dict[str, DataLoader]:
     train_plain = load_cifar10(cfg.data_dir, True, EVAL_TRANSFORM)
     test_set = load_cifar10(cfg.data_dir, False, EVAL_TRANSFORM)
 
-    forget, retain = split_indices(train_aug.targets, cfg.task, cfg.seed, cfg.forget_class, cfg.forget_fraction)
+    forget, retain = split_indices(
+        train_aug.targets, cfg.task, cfg.seed, cfg.forget_class, cfg.forget_fraction
+    )
     forget = take(forget, cfg.subset, cfg.seed)
     retain = take(retain, cfg.subset, cfg.seed)
     test = take(list(range(len(test_set))), cfg.subset, cfg.seed)

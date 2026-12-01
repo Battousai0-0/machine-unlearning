@@ -24,9 +24,16 @@ from unlearn.utils import Timer, get_device, save_json, set_seed
 EVAL_LOADERS = {"forget": "forget_eval", "retain": "retain_eval", "test": "test"}
 
 
-def evaluate(model: nn.Module, loaders: dict[str, DataLoader], device: torch.device) -> dict[str, float]:
-    scores = {f"{s}_acc": metrics.accuracy(model, loaders[key], device) for s, key in EVAL_LOADERS.items()}
-    scores["mia"] = mia.mia_score(model, loaders["forget_eval"], loaders["test"], device)
+def evaluate(
+    model: nn.Module, loaders: dict[str, DataLoader], device: torch.device
+) -> dict[str, float]:
+    scores = {
+        f"{s}_acc": metrics.accuracy(model, loaders[key], device)
+        for s, key in EVAL_LOADERS.items()
+    }
+    scores["mia"] = mia.mia_score(
+        model, loaders["forget_eval"], loaders["test"], device
+    )
     return scores
 
 
@@ -70,9 +77,19 @@ def run(cfg: RunConfig) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run one unlearning experiment.")
-    parser.add_argument("--config", default="configs/default.yaml", help="YAML config file")
-    parser.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="override config values")
-    parser.add_argument("--dry-run", action="store_true", help="only check and print the config")
+    parser.add_argument(
+        "--config", default="configs/default.yaml", help="YAML config file"
+    )
+    parser.add_argument(
+        "--set",
+        nargs="*",
+        default=[],
+        metavar="KEY=VALUE",
+        help="override config values",
+    )
+    parser.add_argument(
+        "--dry-run", action="store_true", help="only check and print the config"
+    )
     args = parser.parse_args(argv)
 
     cfg = load_config(args.config, args.set)
